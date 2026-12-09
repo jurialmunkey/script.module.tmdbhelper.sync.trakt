@@ -13,7 +13,7 @@ class TraktRatingsSupplier(RatingsSupplier):
         return f'{item_type}s/{self.imdb_id}/ratings'
 
     def get_ratings(self):
-        if not self.provider.is_authorized() or not self.imdb_id:
+        if not self.imdb_id:
             return {}
         data = self.provider.api.get_response_json(self.ratings_uri, extended='all')
         return map_trakt_ratings(data) if data else {}
